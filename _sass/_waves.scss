@@ -88,7 +88,10 @@ body > .container[role="main"] {
 .wave-back,
 .wave-middle,
 .wave-front {
-  width: calc(100% + var(--tile));
+  // Stretch one tile past the right edge so the drift loops seamlessly.
+  // (Uses "right" instead of width: calc(100% + ...) because the live site's
+  // CSS minifier strips the spaces around "+", which breaks the rule.)
+  right: calc(-1 * var(--tile));
   -webkit-mask-size: var(--tile) 100%;
   mask-size: var(--tile) 100%;
 }
