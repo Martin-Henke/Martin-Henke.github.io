@@ -28,7 +28,8 @@ html[data-theme="dark"] {
 /* ---------- Below here is the machinery; no need to edit ---------- */
 
 // One wave shape, 1200 wide and 100 tall, that repeats seamlessly side by side.
-$wave-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C200 10 400 10 600 50 S1000 90 1200 50 V100 H0 Z'/%3E%3C/svg%3E");
+// Spaces are written as %20 because the live site's CSS minifier removes plain spaces.
+$wave-shape: url("data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%201200%20100'%20preserveAspectRatio='none'%3E%3Cpath%20d='M0,50%20C200,10%20400,10%20600,50%20S1000,90%201200,50%20V100%20H0%20Z'/%3E%3C/svg%3E");
 
 .waves-bg {
   position: fixed;
