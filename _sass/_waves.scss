@@ -1,0 +1,120 @@
+/*******************************************************************************
+ * Animated waves background (homepage only)
+ *
+ * EASY SETTINGS: change the values in the two blocks below and save.
+ *   --wave-color     the color of the waves (any CSS color)
+ *   --wave-opacity   how strong the waves look (0 = invisible, 1 = solid)
+ *   --wave-height    how tall the waves area is at the bottom of the screen
+ *   --wave-speed     seconds for one wave to pass (bigger = slower)
+ *
+ * To turn the waves off completely, delete the line that includes
+ * waves.liquid in _layouts/default.liquid.
+ ******************************************************************************/
+
+// Light mode settings
+:root {
+  --wave-color: #2698ba;
+  --wave-opacity: 0.3;
+  --wave-height: 220px;
+  --wave-speed: 28s;
+}
+
+// Dark mode settings
+html[data-theme="dark"] {
+  --wave-color: #5fc4e0;
+  --wave-opacity: 0.1;
+}
+
+/* ---------- Below here is the machinery; no need to edit ---------- */
+
+// One wave shape, 1200 wide and 100 tall, that repeats seamlessly side by side.
+$wave-shape: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1200 100' preserveAspectRatio='none'%3E%3Cpath d='M0 50 C200 10 400 10 600 50 S1000 90 1200 50 V100 H0 Z'/%3E%3C/svg%3E");
+
+.waves-bg {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: var(--wave-height);
+  overflow: hidden;
+  pointer-events: none; // never blocks clicks on links
+  z-index: 0;
+}
+
+// Keep the page text above the waves.
+body > .container[role="main"] {
+  position: relative;
+  z-index: 1;
+}
+
+.wave {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  background-color: var(--wave-color);
+  -webkit-mask-image: $wave-shape;
+  mask-image: $wave-shape;
+  -webkit-mask-repeat: repeat-x;
+  mask-repeat: repeat-x;
+  will-change: transform;
+  animation-name: wave-drift;
+  animation-timing-function: linear;
+  animation-iteration-count: infinite;
+}
+
+// Each layer: its own tile width (--tile), height, strength and speed.
+.wave-back {
+  --tile: 1600px;
+  height: 100%;
+  opacity: calc(var(--wave-opacity) * 0.6);
+  animation-duration: calc(var(--wave-speed) * 1.6);
+  animation-direction: reverse;
+}
+
+.wave-middle {
+  --tile: 1100px;
+  height: 75%;
+  opacity: calc(var(--wave-opacity) * 0.8);
+  animation-duration: calc(var(--wave-speed) * 1.1);
+}
+
+.wave-front {
+  --tile: 800px;
+  height: 50%;
+  opacity: var(--wave-opacity);
+  animation-duration: var(--wave-speed);
+}
+
+.wave-back,
+.wave-middle,
+.wave-front {
+  width: calc(100% + var(--tile));
+  -webkit-mask-size: var(--tile) 100%;
+  mask-size: var(--tile) 100%;
+}
+
+@keyframes wave-drift {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(calc(-1 * var(--tile)));
+  }
+}
+
+// Phones: lower, lighter waves, and only two layers.
+@media (max-width: 576px) {
+  .waves-bg {
+    height: calc(var(--wave-height) * 0.75);
+  }
+  .wave-back {
+    display: none;
+  }
+}
+
+// People who ask their device for less motion get still waves.
+@media (prefers-reduced-motion: reduce) {
+  .wave {
+    animation: none;
+  }
+}

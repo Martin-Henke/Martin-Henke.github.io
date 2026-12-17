@@ -10,7 +10,7 @@ profile:
   image: prof_pic.jpg
   image_circular: True # crops the image to make it circular
   more_info: >
-    <p>Coastal Engineer/Scientist</p>
+    <p>Coastal Researcher</p>
     <p>Anchorage, Alaska</p>
 
 selected_papers: False # includes a list of papers marked as "selected={true}"
@@ -24,8 +24,20 @@ latest_posts:
 
 ## About
 
-I'm a scientist and engineer within the [Ocean Dynamics and Modeling group](https://www.pnnl.gov/projects/ocean-dynamics-modeling) at [Pacific Northwest National Laboratory](https://www.pnnl.gov/) currently assessing coastal dynamics and marine energy.
+I'm a researcher and engineer-in-training with the [Ocean Dynamics and Modeling group](https://www.pnnl.gov/projects/ocean-dynamics-modeling) at [Pacific Northwest National Laboratory](https://www.pnnl.gov/) working on coastal dynamics and marine energy.
 
-Originally from and currently based out of Alaska, I specialize in the high-latitude and Arctic coastal processes. My research has been published in journals including _Proceedings of the National Academy of Sciences_, _Communications Earth & Environment_, and _Ocean Modelling_; typically taking the form of numerical modeling some combination of waves, tides, storm surge, or ice. Here, you can view my full [publication list](/publications/) and specific [projects](/projects/) I'm presently or previously worked on.
+Originally from Anchorage, Alaska, I'm interested in coastal processes with emphasis in the Arctic.
 
-This page exists as an archive of present and past publications and projects. I may even get around to posting some thoughts in the blog section. I'm always open to collaboration and welcome questions, feel free to reach out.
+My current projects include investigating interactions between landfast ice and waves in the Alaskan Arctic, providing technical expertise to marine energy developers by assessing metocean conditions, and mapping offshore wave and tidal energy resources.
+
+Some highlights of my recent work include:
+
+- Analysis of the wave environment in Cook Inlet, Alaska, with emphasis on extremes driven by complex wave-current interactions ([_Ocean Modelling_, 2025](https://doi.org/10.1016/j.ocemod.2025.102635)).
+- Quantifying the seasonal protection of Arctic coasts by landfast ice ([_PNAS_, 2026](https://doi.org/10.1073/pnas.2612829123)).
+- Demonstrating growing storm impacts on Alaskan shorelines as seasonal ice freeze-up is delayed ([_Communications Earth & Environment_, 2024](https://doi.org/10.1038/s43247-024-01323-9)).
+- Joint-hazard analysis of diminishing sea ice and growing waves along Arctic maritime routes ([_PNAS_, 2024](https://doi.org/10.1073/pnas.2400355121)).
+
+My overarching motivation is to better understand and predict the processes that shape the coastal environment and inform the communities that depend on it.
+
+You can view my full [publication list](/publications/) and specific [projects](/projects/). Feel free to reach out about collaborations or with any questions.
+

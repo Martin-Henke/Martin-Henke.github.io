@@ -20,6 +20,9 @@
     <!-- Header -->
     {% include header.liquid %}
 
+    <!-- Animated waves background (homepage only, settings in _sass/_waves.scss) -->
+    {% if page.permalink == '/' %}{% include waves.liquid %}{% endif %}
+
     <!-- Content -->
     <div class="container mt-5" role="main">
       {% if page.toc and page.toc.sidebar %}

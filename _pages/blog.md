@@ -2,7 +2,7 @@
 layout: default
 permalink: /blog/
 title: blog
-nav: true
+nav: false # set to true to show the blog tab again
 nav_order: 1
 pagination:
   enabled: true
